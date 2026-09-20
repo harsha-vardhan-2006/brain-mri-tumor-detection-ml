@@ -1,0 +1,280 @@
+{
+  "total_images": 7023,
+  "class_counts": {
+    "Training": {
+      "glioma": 1321,
+      "meningioma": 1339,
+      "notumor": 1595,
+      "pituitary": 1457,
+      "total": 5712
+    },
+    "Testing": {
+      "glioma": 300,
+      "meningioma": 306,
+      "notumor": 405,
+      "pituitary": 300,
+      "total": 1311
+    }
+  },
+  "formats": {
+    "jpg": 7023
+  },
+  "corrupted_images": [],
+  "dimension_counts": {
+    "512x512": 4742,
+    "225x225": 332,
+    "630x630": 90,
+    "236x236": 81,
+    "201x251": 58,
+    "228x221": 51,
+    "232x217": 50,
+    "300x168": 49,
+    "442x442": 46,
+    "150x198": 44
+  },
+  "exact_duplicate_groups": 194,
+  "exact_duplicate_examples": [
+    [
+      "Training/meningioma/Tr-me_0071.jpg",
+      "Testing/meningioma/Te-me_0135.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0175.jpg",
+      "Training/meningioma/Tr-me_0281.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0176.jpg",
+      "Training/meningioma/Tr-me_0211.jpg",
+      "Training/meningioma/Tr-me_0366.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0227.jpg",
+      "Training/meningioma/Tr-me_0238.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0249.jpg",
+      "Training/meningioma/Tr-me_0251.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0283.jpg",
+      "Testing/meningioma/Te-me_0143.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0616.jpg",
+      "Training/meningioma/Tr-me_0617.jpg"
+    ],
+    [
+      "Training/notumor/Tr-no_0011.jpg",
+      "Training/notumor/Tr-no_0012.jpg",
+      "Training/notumor/Tr-no_0024.jpg"
+    ],
+    [
+      "Training/notumor/Tr-no_0013.jpg",
+      "Training/notumor/Tr-no_0014.jpg",
+      "Training/notumor/Tr-no_1055.jpg"
+    ],
+    [
+      "Training/notumor/Tr-no_0015.jpg",
+      "Training/notumor/Tr-no_1056.jpg"
+    ]
+  ],
+  "train_test_exact_overlap": [
+    "Testing/meningioma/Te-me_0135.jpg",
+    "Testing/meningioma/Te-me_0143.jpg",
+    "Testing/notumor/Te-no_0010.jpg",
+    "Testing/notumor/Te-no_0011.jpg",
+    "Testing/notumor/Te-no_0012.jpg",
+    "Testing/notumor/Te-no_0014.jpg",
+    "Testing/notumor/Te-no_0016.jpg",
+    "Testing/notumor/Te-no_0017.jpg",
+    "Testing/notumor/Te-no_0018.jpg",
+    "Testing/notumor/Te-no_0019.jpg",
+    "Testing/notumor/Te-no_0021.jpg",
+    "Testing/notumor/Te-no_0022.jpg",
+    "Testing/notumor/Te-no_0023.jpg",
+    "Testing/notumor/Te-no_0024.jpg",
+    "Testing/notumor/Te-no_0025.jpg",
+    "Testing/notumor/Te-no_0026.jpg",
+    "Testing/notumor/Te-no_0027.jpg",
+    "Testing/notumor/Te-no_0028.jpg",
+    "Testing/notumor/Te-no_0029.jpg",
+    "Testing/notumor/Te-no_0030.jpg",
+    "Testing/notumor/Te-no_0031.jpg",
+    "Testing/notumor/Te-no_0032.jpg",
+    "Testing/notumor/Te-no_0033.jpg",
+    "Testing/notumor/Te-no_0034.jpg",
+    "Testing/notumor/Te-no_0035.jpg",
+    "Testing/notumor/Te-no_0036.jpg",
+    "Testing/notumor/Te-no_0037.jpg",
+    "Testing/notumor/Te-no_0039.jpg",
+    "Testing/notumor/Te-no_0040.jpg",
+    "Testing/notumor/Te-no_0041.jpg",
+    "Testing/notumor/Te-no_0042.jpg",
+    "Testing/notumor/Te-no_0043.jpg",
+    "Testing/notumor/Te-no_0044.jpg",
+    "Testing/notumor/Te-no_0045.jpg",
+    "Testing/notumor/Te-no_0046.jpg",
+    "Testing/notumor/Te-no_0047.jpg",
+    "Testing/notumor/Te-no_0048.jpg",
+    "Testing/notumor/Te-no_0050.jpg",
+    "Testing/notumor/Te-no_0051.jpg",
+    "Testing/notumor/Te-no_0052.jpg",
+    "Testing/notumor/Te-no_0053.jpg",
+    "Testing/notumor/Te-no_0054.jpg",
+    "Testing/notumor/Te-no_0055.jpg",
+    "Testing/notumor/Te-no_0056.jpg",
+    "Testing/notumor/Te-no_0057.jpg",
+    "Testing/notumor/Te-no_0058.jpg",
+    "Testing/notumor/Te-no_0059.jpg",
+    "Testing/notumor/Te-no_0060.jpg",
+    "Testing/notumor/Te-no_0061.jpg",
+    "Testing/notumor/Te-no_0062.jpg",
+    "Testing/notumor/Te-no_0063.jpg",
+    "Testing/notumor/Te-no_0064.jpg",
+    "Testing/notumor/Te-no_0065.jpg",
+    "Testing/notumor/Te-no_0066.jpg",
+    "Testing/notumor/Te-no_0067.jpg",
+    "Testing/notumor/Te-no_0068.jpg",
+    "Testing/notumor/Te-no_0069.jpg",
+    "Testing/notumor/Te-no_0070.jpg",
+    "Testing/notumor/Te-no_0072.jpg",
+    "Testing/notumor/Te-no_0073.jpg",
+    "Testing/notumor/Te-no_0074.jpg",
+    "Testing/notumor/Te-no_0075.jpg",
+    "Testing/notumor/Te-no_0076.jpg",
+    "Testing/notumor/Te-no_0077.jpg",
+    "Testing/notumor/Te-no_0078.jpg",
+    "Testing/notumor/Te-no_0079.jpg",
+    "Testing/notumor/Te-no_0080.jpg",
+    "Testing/notumor/Te-no_0081.jpg",
+    "Testing/notumor/Te-no_0083.jpg",
+    "Testing/notumor/Te-no_0084.jpg",
+    "Testing/notumor/Te-no_0085.jpg",
+    "Testing/notumor/Te-no_0086.jpg",
+    "Testing/notumor/Te-no_0087.jpg",
+    "Testing/notumor/Te-no_0088.jpg",
+    "Testing/notumor/Te-no_0089.jpg",
+    "Testing/notumor/Te-no_0090.jpg",
+    "Testing/notumor/Te-no_0091.jpg",
+    "Testing/notumor/Te-no_0092.jpg",
+    "Testing/notumor/Te-no_0093.jpg",
+    "Testing/notumor/Te-no_0094.jpg",
+    "Testing/notumor/Te-no_0095.jpg",
+    "Testing/notumor/Te-no_0096.jpg",
+    "Testing/notumor/Te-no_0097.jpg",
+    "Testing/notumor/Te-no_0098.jpg",
+    "Testing/notumor/Te-no_0099.jpg",
+    "Testing/notumor/Te-no_0100.jpg",
+    "Testing/notumor/Te-no_0101.jpg",
+    "Testing/notumor/Te-no_0102.jpg",
+    "Testing/notumor/Te-no_0103.jpg",
+    "Testing/notumor/Te-noTr_0001.jpg",
+    "Testing/notumor/Te-noTr_0002.jpg",
+    "Testing/notumor/Te-noTr_0003.jpg",
+    "Testing/notumor/Te-noTr_0004.jpg",
+    "Testing/notumor/Te-noTr_0005.jpg",
+    "Testing/notumor/Te-noTr_0006.jpg",
+    "Testing/notumor/Te-noTr_0007.jpg",
+    "Testing/notumor/Te-noTr_0008.jpg",
+    "Testing/notumor/Te-noTr_0009.jpg",
+    "Testing/pituitary/Te-pi_0044.jpg",
+    "Testing/pituitary/Te-pi_0045.jpg",
+    "Testing/pituitary/Te-pi_0055.jpg",
+    "Testing/pituitary/Te-pi_0066.jpg",
+    "Testing/pituitary/Te-piTr_0001.jpg"
+  ],
+  "near_duplicate_groups_train": 253,
+  "near_duplicate_images_train": 646,
+  "near_duplicate_examples": [
+    [
+      "Training/meningioma/Tr-me_0038.jpg",
+      "Training/meningioma/Tr-me_1289.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0175.jpg",
+      "Training/meningioma/Tr-me_0281.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0176.jpg",
+      "Training/meningioma/Tr-me_0211.jpg",
+      "Training/meningioma/Tr-me_0366.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0227.jpg",
+      "Training/meningioma/Tr-me_0238.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0249.jpg",
+      "Training/meningioma/Tr-me_0251.jpg"
+    ],
+    [
+      "Training/meningioma/Tr-me_0616.jpg",
+      "Training/meningioma/Tr-me_0617.jpg"
+    ],
+    [
+      "Training/notumor/Tr-no_0011.jpg",
+      "Training/notumor/Tr-no_0012.jpg",
+      "Training/notumor/Tr-no_0024.jpg",
+      "Training/notumor/Tr-no_0231.jpg",
+      "Training/notumor/Tr-no_0298.jpg",
+      "Training/notumor/Tr-no_1131.jpg"
+    ],
+    [
+      "Training/notumor/Tr-no_0013.jpg",
+      "Training/notumor/Tr-no_0014.jpg",
+      "Training/notumor/Tr-no_1055.jpg"
+    ]
+  ],
+  "train_test_near_overlap_pairs": 312,
+  "train_test_near_overlap_examples": [
+    {
+      "test": "Testing/meningioma/Te-me_0010.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0176.jpg",
+        "Training/meningioma/Tr-me_0211.jpg"
+      ]
+    },
+    {
+      "test": "Testing/meningioma/Te-me_0011.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0198.jpg"
+      ]
+    },
+    {
+      "test": "Testing/meningioma/Te-me_0012.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0178.jpg"
+      ]
+    },
+    {
+      "test": "Testing/meningioma/Te-me_0013.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0179.jpg"
+      ]
+    },
+    {
+      "test": "Testing/meningioma/Te-me_0015.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0182.jpg"
+      ]
+    },
+    {
+      "test": "Testing/meningioma/Te-me_0016.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0183.jpg"
+      ]
+    },
+    {
+      "test": "Testing/meningioma/Te-me_0018.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0596.jpg"
+      ]
+    },
+    {
+      "test": "Testing/meningioma/Te-me_0019.jpg",
+      "train": [
+        "Training/meningioma/Tr-me_0199.jpg"
+      ]
+    }
+  ]
+}

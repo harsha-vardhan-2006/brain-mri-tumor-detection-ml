@@ -1,0 +1,14 @@
+experiment,feature_set,model,n_features,accuracy,macro_precision,macro_recall,macro_f1
+A,intensity,Random Forest,19,0.818,0.8122,0.8105,0.8103
+A,intensity,RBF SVM,19,0.7682,0.7634,0.7608,0.761
+B,intensity+glcm,Random Forest,33,0.902,0.9016,0.8977,0.8972
+B,intensity+glcm,RBF SVM,33,0.8898,0.89,0.8856,0.8857
+C,int+glcm+lbp,Random Forest,47,0.9046,0.9078,0.8998,0.8993
+C,int+glcm+lbp,RBF SVM,47,0.9125,0.9132,0.9085,0.9088
+D,int+glcm+lbp+hog,Random Forest,60,0.9116,0.9133,0.9073,0.9074
+D,int+glcm+lbp+hog,RBF SVM,60,0.9221,0.9218,0.9185,0.9188
+E,all,Random Forest,77,0.9213,0.9238,0.917,0.9172
+E,all,RBF SVM,77,0.9274,0.9276,0.9235,0.9238
+F,all+selected,Random Forest,55,0.9239,0.926,0.9205,0.9207
+F,all+selected,RBF SVM,55,0.9318,0.9312,0.9282,0.9285
+G,selected+ensemble,SVM+RF+XGB soft,55,0.9405,0.9422,0.9375,0.9377

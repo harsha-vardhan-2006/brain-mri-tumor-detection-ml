@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "variant": "baseline (resize+norm only)",
+      "val_accuracy": 0.7533
+    },
+    {
+      "variant": "+background_removal",
+      "val_accuracy": 0.68
+    },
+    {
+      "variant": "+denoise",
+      "val_accuracy": 0.6733
+    },
+    {
+      "variant": "+clahe",
+      "val_accuracy": 0.62
+    },
+    {
+      "variant": "+morphology (full)",
+      "val_accuracy": 0.6333
+    }
+  ],
+  "selected": {
+    "variant": "baseline (resize+norm only)",
+    "val_accuracy": 0.7533
+  }
+}

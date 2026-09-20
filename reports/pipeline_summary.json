@@ -1,0 +1,193 @@
+{
+  "feature_selection": {
+    "screen": {
+      "all_clean": {
+        "val_accuracy": 0.9213,
+        "val_macro_f1": 0.9172
+      },
+      "corr_filtered": {
+        "val_accuracy": 0.9239,
+        "val_macro_f1": 0.9207
+      },
+      "mi_40": {
+        "val_accuracy": 0.9143,
+        "val_macro_f1": 0.91
+      },
+      "kbest_40": {
+        "val_accuracy": 0.9134,
+        "val_macro_f1": 0.9097
+      }
+    },
+    "selected": "corr_filtered",
+    "n_selected": 55
+  },
+  "cv": {
+    "Random Forest (tuned)": {
+      "acc_mean": 0.9079,
+      "acc_std": 0.0102,
+      "mf1_mean": 0.9045,
+      "mf1_std": 0.0107
+    },
+    "XGBoost (tuned)": {
+      "acc_mean": 0.9311,
+      "acc_std": 0.0085,
+      "mf1_mean": 0.9285,
+      "mf1_std": 0.0091
+    },
+    "RBF SVM (tuned)": {
+      "acc_mean": 0.9297,
+      "acc_std": 0.0087,
+      "mf1_mean": 0.9271,
+      "mf1_std": 0.0096
+    }
+  },
+  "final_model": {
+    "name": "Ensemble (weighted)",
+    "feature_method": "corr_filtered",
+    "n_features": 55,
+    "test_metrics": {
+      "accuracy": 0.9527,
+      "balanced_accuracy": 0.9486,
+      "macro_precision": 0.9526,
+      "macro_recall": 0.9486,
+      "macro_f1": 0.9492,
+      "weighted_f1": 0.9524,
+      "roc_auc_ovr_macro": 0.9966
+    },
+    "fit_seconds": 18.27,
+    "predict_seconds": 1.4144,
+    "roc_auc": 0.9965558621492665
+  },
+  "ablation": [
+    {
+      "experiment": "A",
+      "feature_set": "intensity",
+      "model": "Random Forest",
+      "n_features": 19,
+      "accuracy": 0.818,
+      "macro_precision": 0.8122,
+      "macro_recall": 0.8105,
+      "macro_f1": 0.8103
+    },
+    {
+      "experiment": "A",
+      "feature_set": "intensity",
+      "model": "RBF SVM",
+      "n_features": 19,
+      "accuracy": 0.7682,
+      "macro_precision": 0.7634,
+      "macro_recall": 0.7608,
+      "macro_f1": 0.761
+    },
+    {
+      "experiment": "B",
+      "feature_set": "intensity+glcm",
+      "model": "Random Forest",
+      "n_features": 33,
+      "accuracy": 0.902,
+      "macro_precision": 0.9016,
+      "macro_recall": 0.8977,
+      "macro_f1": 0.8972
+    },
+    {
+      "experiment": "B",
+      "feature_set": "intensity+glcm",
+      "model": "RBF SVM",
+      "n_features": 33,
+      "accuracy": 0.8898,
+      "macro_precision": 0.89,
+      "macro_recall": 0.8856,
+      "macro_f1": 0.8857
+    },
+    {
+      "experiment": "C",
+      "feature_set": "int+glcm+lbp",
+      "model": "Random Forest",
+      "n_features": 47,
+      "accuracy": 0.9046,
+      "macro_precision": 0.9078,
+      "macro_recall": 0.8998,
+      "macro_f1": 0.8993
+    },
+    {
+      "experiment": "C",
+      "feature_set": "int+glcm+lbp",
+      "model": "RBF SVM",
+      "n_features": 47,
+      "accuracy": 0.9125,
+      "macro_precision": 0.9132,
+      "macro_recall": 0.9085,
+      "macro_f1": 0.9088
+    },
+    {
+      "experiment": "D",
+      "feature_set": "int+glcm+lbp+hog",
+      "model": "Random Forest",
+      "n_features": 60,
+      "accuracy": 0.9116,
+      "macro_precision": 0.9133,
+      "macro_recall": 0.9073,
+      "macro_f1": 0.9074
+    },
+    {
+      "experiment": "D",
+      "feature_set": "int+glcm+lbp+hog",
+      "model": "RBF SVM",
+      "n_features": 60,
+      "accuracy": 0.9221,
+      "macro_precision": 0.9218,
+      "macro_recall": 0.9185,
+      "macro_f1": 0.9188
+    },
+    {
+      "experiment": "E",
+      "feature_set": "all",
+      "model": "Random Forest",
+      "n_features": 77,
+      "accuracy": 0.9213,
+      "macro_precision": 0.9238,
+      "macro_recall": 0.917,
+      "macro_f1": 0.9172
+    },
+    {
+      "experiment": "E",
+      "feature_set": "all",
+      "model": "RBF SVM",
+      "n_features": 77,
+      "accuracy": 0.9274,
+      "macro_precision": 0.9276,
+      "macro_recall": 0.9235,
+      "macro_f1": 0.9238
+    },
+    {
+      "experiment": "F",
+      "feature_set": "all+selected",
+      "model": "Random Forest",
+      "n_features": 55,
+      "accuracy": 0.9239,
+      "macro_precision": 0.926,
+      "macro_recall": 0.9205,
+      "macro_f1": 0.9207
+    },
+    {
+      "experiment": "F",
+      "feature_set": "all+selected",
+      "model": "RBF SVM",
+      "n_features": 55,
+      "accuracy": 0.9318,
+      "macro_precision": 0.9312,
+      "macro_recall": 0.9282,
+      "macro_f1": 0.9285
+    },
+    {
+      "experiment": "G",
+      "feature_set": "selected+ensemble",
+      "model": "SVM+RF+XGB soft",
+      "n_features": 55,
+      "accuracy": 0.9405,
+      "macro_precision": 0.9422,
+      "macro_recall": 0.9375,
+      "macro_f1": 0.9377
+    }
+  ]
+}
