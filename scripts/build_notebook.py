@@ -15,12 +15,12 @@ def code(src):
     cells.append(nbf.v4.new_code_cell(src))
 
 
-md("""# Explainable Brain MRI Tumor Classification
-## Image Processing + Radiomic Feature Engineering + Ensemble Classical ML
+md("""# Brain MRI Tumor Detection Using Image Processing and Classical Machine Learning
+## Image Processing · Handcrafted Image Features · Classical Machine Learning
 
-**Scope:** research prototype that *classifies MRI images into dataset-defined tumor categories* (glioma / meningioma / no tumor / pituitary). It is **not** a clinical diagnostic tool and is **not clinically validated**.
+**Scope:** research/educational prototype that analyzes brain MRI images and predicts whether a tumor is present (**TUMOR DETECTED** / **NO TUMOR DETECTED**), with optional tumor-type classification into the dataset-defined categories (glioma / meningioma / no tumor / pituitary). It is **not** a clinical diagnostic tool and is **not clinically validated**.
 
-**Constraint:** classical ML only (no CNN/deep learning). Pipeline: preprocessing → ROI localization → handcrafted features (intensity, GLCM, LBP, HOG, shape, gradient) → leak-free feature selection → baselines/tuned/ensemble models → single untouched test evaluation → explainability.
+**Constraint:** classical ML only (no CNN/deep learning). Pipeline: preprocessing → ROI/brain-region localization → handcrafted image-processing and radiomic-inspired features (intensity, GLCM, LBP, HOG, shape, gradient) → leak-free feature selection → baselines/tuned/ensemble models → single untouched test evaluation → explainability.
 
 **Leakage policy:** official `Training`/`Testing` split preserved; all fitted steps (cleaning, correlation filter, scaling, selection, ensemble weights) learn from training data only; the official test set is evaluated exactly once at the end.""")
 
@@ -44,7 +44,7 @@ print('python ready')""")
 md("""## 2. Dataset
 Kaggle *Brain Tumor MRI Dataset* — 7,023 images (train 5,712 / test 1,311) in four classes. Official split is preserved; patient IDs are **not** available in this dataset, so a patient-aware split is impossible — stated explicitly as a limitation.""")
 
-md("## 3–4. Dataset audit & class distribution")
+md("## 3. Dataset Audit & Class Distribution")
 code("""import json
 from src.config import TRAIN_DIR, TEST_DIR, CLASSES, FIGURES, RESULTS
 from src.utils import list_images
@@ -64,7 +64,7 @@ ax = dist.plot.bar(figsize=(7,4), rot=0)
 ax.set_title('Class distribution (official splits)')
 plt.tight_layout(); plt.show()""")
 
-md("## 5. Image visualization")
+md("## 5. Image Visualization")
 code("""import cv2
 fig, axes = plt.subplots(2, 4, figsize=(11, 5.5))
 for i, c in enumerate(CLASSES):
@@ -99,7 +99,7 @@ for i, p in enumerate(samples):
 axes[0, 0].set_title('original', fontsize=8); axes[1, 0].set_title('enhanced', fontsize=8); axes[2, 0].set_title('brain ROI', fontsize=8)
 plt.suptitle('Original → Enhanced → ROI'); plt.tight_layout(); plt.show()""")
 
-md("""## 8–9. Feature extraction & dataset
+md("""## 8. Feature Extraction & Dataset
 78 features/image in six groups: `int_*` intensity (20), `glcm_*` texture (14), `lbp_*` LBP (14), `hog_*` HOG (13), `shape_*` ROI geometry (11), `edge_*` gradient (6). Extraction is parallelized (8 workers). If `results/features.csv` exists it is reused.""")
 code("""from src.config import FEATURES_CSV, FEATURE_META_CSV
 if not FEATURES_CSV.exists():
@@ -220,7 +220,7 @@ for mname, grp in abl.groupby('model'):
 plt.xlabel('experiment'); plt.ylabel('validation macro-F1'); plt.legend(); plt.title('Ablation: feature groups matter')
 plt.tight_layout(); plt.show()""")
 
-md("""## 19–20. Final test evaluation (single run) & confusion matrix
+md("""## 19. Final Test Evaluation (Single Run) & Confusion Matrix
 The saved final model (selected by validation macro-F1, refit on train+validation) is evaluated **once** on the untouched official test set.""")
 code("""import joblib
 bundle = joblib.load('models/final_model.joblib')
@@ -277,7 +277,7 @@ md("""## 24. Limitations
 - Glioma/meningioma confusion dominates errors (visually similar masses).
 
 ## 25. Conclusion
-A fully classical pipeline (78 handcrafted radiomic/shape/texture features + ensemble of SVM/RF/XGBoost) classifies this MRI dataset at 95.3% test accuracy (94.9% macro-F1, AUC 0.997), with leak-free selection and honest deduplicated evaluation. Texture (GLCM), LBP patterns and gradient statistics carry most discriminative signal; intensity alone is clearly insufficient (81.8% vs 92.4% all-features validation).""")
+A fully classical pipeline (78 handcrafted image-processing (radiomic-inspired) shape/texture features + ensemble of SVM/RF/XGBoost) classifies this MRI dataset at 95.3% test accuracy (94.9% macro-F1, AUC 0.997), with leak-free selection and honest deduplicated evaluation. Texture (GLCM), LBP patterns and gradient statistics carry most discriminative signal; intensity alone is clearly insufficient (81.8% vs 92.4% all-features validation).""")
 
 nb["cells"] = cells
 nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}

@@ -1,5 +1,5 @@
 # FINAL_REPORT.md
-## Explainable Brain MRI Tumor Classification Using Image Processing, Radiomic Feature Engineering and Ensemble Machine Learning
+## Brain MRI Tumor Detection Using Image Processing and Classical Machine Learning
 
 > Research prototype. This system **classifies MRI images into dataset-defined tumor categories**; it is not clinically validated and is not a diagnostic device.
 
@@ -23,7 +23,7 @@ Given a grayscale axial brain MRI, classify it into one of four dataset-defined 
 2. Scientifically correct evaluation: official test set untouched until a single final evaluation.
 3. Quantified leakage audit (duplicates, near-duplicates, pipeline-side vectors).
 4. Explainability: importances, permutation importance, ablation of feature families.
-5. ≥90% test accuracy if legitimately achievable, otherwise an honest lower result with diagnosis.
+5. ≥90% test accuracy if legitimately achievable, otherwise an honest lower result with a documented explanation.
 
 ## 4. Dataset Description
 
@@ -175,7 +175,7 @@ Top discriminative features (RF importance, `results/feature_importance/top_feat
 
 ## 21. Conclusion
 
-A disciplined classical pipeline — validated preprocessing, honest ROI localization, 78 handcrafted radiomic features, leak-free selection, and a validation-weighted SVM/RF/XGBoost ensemble — classifies this MRI dataset at **95.27% test accuracy (94.87% deduplicated), 0.9492 macro-F1**, with complete explainability artifacts and a quantified leakage audit. The ≥90% goal was met without touching the test set during any design decision.
+A disciplined classical pipeline — validated preprocessing, honest ROI localization, 78 handcrafted image-processing (radiomic-inspired) features, leak-free selection, and a validation-weighted SVM/RF/XGBoost ensemble — classifies this MRI dataset at **95.27% test accuracy (94.87% deduplicated), 0.9492 macro-F1**, with complete explainability artifacts and a quantified leakage audit. The ≥90% goal was met without touching the test set during any design decision.
 
 ## 22. Reproducibility Instructions
 

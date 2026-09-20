@@ -52,7 +52,7 @@ def predict_image(image_path: str, bundle: dict | None = None,
     return {
         "image": str(image_path),
         "tumor_detected": pred_class != "notumor",
-        "diagnosis": "TUMOR DETECTED" if pred_class != "notumor" else "NO TUMOR DETECTED",
+        "prediction": "TUMOR DETECTED" if pred_class != "notumor" else "NO TUMOR DETECTED",
         "subtype": None if pred_class == "notumor" else pred_class,
         "confidence": round(float(np.max(proba)), 4) if proba is not None else None,
         "class_probabilities": ({CLASSES[i]: round(float(p), 4)
@@ -79,9 +79,9 @@ def main() -> None:
 
     print("=" * 62)
     print(f"Image                 : {result['image']}")
-    print(f"RESULT                : {result['diagnosis']}")
+    print(f"Model prediction      : {result['prediction']}")
     if result["subtype"]:
-        print(f"Tumor type (predicted): {result['subtype']}")
+        print(f"Predicted type        : {result['subtype']}")
     if result["confidence"] is not None:
         print(f"Confidence            : {result['confidence']:.2%}")
     if result["class_probabilities"]:

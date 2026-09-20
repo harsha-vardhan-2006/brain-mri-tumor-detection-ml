@@ -1,4 +1,5 @@
-# FINAL_RESULTS.md — Concise Results
+# Brain MRI Tumor Detection Using Image Processing and Classical Machine Learning
+## FINAL_RESULTS.md — Concise Verified Results
 
 ## Model comparison (validation, n=1,143; 55 correlation-filtered features)
 

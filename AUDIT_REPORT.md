@@ -1,7 +1,7 @@
 # AUDIT_REPORT.md — Dataset & Existing-Code Audit
 
-**Project:** Explainable Brain MRI Tumor Classification (classical ML only)
-**Audited:** Kaggle *Brain Tumor MRI Dataset* (`archive (5).zip`, dsv/2645886) + reference repo `Brain-Tumor-Classification-Using-Radiomics-and-Machine-Learning`
+**Project:** Brain MRI Tumor Detection Using Image Processing and Classical Machine Learning (classical ML only)
+**Audited:** Kaggle *Brain Tumor MRI Dataset* (`archive (5).zip`, dsv/2645886) and this project's own pipeline artifacts
 **Audit tooling:** `scripts/audit.py` → `reports/audit_findings.json`
 
 ---
@@ -47,7 +47,7 @@ Highly variable: `512×512` (4,742), `225×225` (332), `630×630` (90), plus man
 - A **strict deduplicated evaluation** (`scripts/dedup_eval.py`) excludes those 103 images → accuracy drops only from **0.9527 → 0.9487** (macro-F1 0.9492 → 0.9483), so the result is **not** dependent on duplicated images.
 - Patient IDs do not exist in this dataset, so patient-aware splitting is impossible; image-level overlap across patients cannot be fully excluded (stated as a limitation).
 
-## 4. Existing reference code review (`BrainTumor.ipynb`)
+## 4. Review of a Prior Implementation (Development-Time Audit)
 
 What it does well:
 
@@ -88,5 +88,5 @@ What we improved substantially:
 
 1. Dataset is complete and readable (7,023 images, 0 corrupted).
 2. The dataset itself carries **inherited train/test duplication** (103 exact copies) — quantified and neutralized via the dedup evaluation (still ≥94.8%).
-3. The reference notebook is a reasonable starting point but fundamentally limited (11 features, mask-dependent, test-visible model selection). Our implementation keeps its good habits and replaces every weakness.
+3. The prior implementation reviewed during development is limited (11 features, mask-dependent, test-visible model selection); this project's design addresses those weaknesses with 78 features, mask-free ROI localization and validation-based model selection. See `ATTRIBUTION.md` for provenance notes.
 4. Our pipeline is leak-free by construction: every fitted operation sees training data only, and the official test set was evaluated exactly once for the headline result.
