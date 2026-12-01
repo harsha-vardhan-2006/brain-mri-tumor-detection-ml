@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain MRI Tumor Detection · Classical ML</title>
+  <meta name="description" content="Upload a brain MRI slice and get a tumor / no-tumor prediction from a classical machine-learning model.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Brain MRI <strong>Tumor Detection</strong></span>
+      </div>
+      <span class="badge">Classical ML · {{ '%.2f'|format(model.test_accuracy * 100) }}% test accuracy</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Upload a brain MRI scan</h1>
+      <p class="lede">
+        The model reads a single 2-D MRI slice, extracts {{ model.features }} handcrafted
+        image features (intensity, GLCM texture, LBP, HOG, shape, gradients) and predicts
+        <strong>tumor</strong> or <strong>no tumor</strong>, plus an optional tumor type.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-grid">
+        <!-- ---------- upload ---------- -->
+        <div class="upload-col">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button"
+               aria-label="Choose a brain MRI image">
+            <div id="placeholder" class="placeholder">
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <path d="M12 16V4m0 0L7 9m5-5 5 5" />
+                <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+              </svg>
+              <p class="placeholder-title">Drop an MRI image here</p>
+              <p class="placeholder-sub">or click to browse · JPG, PNG, BMP, TIFF · max 10 MB</p>
+            </div>
+            <img id="preview" alt="Selected MRI preview" hidden>
+            <button id="clear" class="clear-btn" type="button" title="Remove image" hidden>×</button>
+          </div>
+          <input id="file" type="file" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,image/*" hidden>
+
+          <div class="controls">
+            <button id="analyze" class="primary" type="button" disabled>
+              <span class="btn-label">Analyze image</span>
+              <span class="spinner" hidden></span>
+            </button>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- ---------- results ---------- -->
+        <div class="result-col">
+          <div id="result-empty" class="result-empty">
+            <p>Results will appear here.</p>
+            <p class="muted">The model's output is a prediction, not a diagnosis.</p>
+          </div>
+
+          <div id="result" hidden>
+            <div id="verdict" class="verdict">
+              <span id="verdict-label" class="verdict-label"></span>
+              <span id="verdict-conf" class="verdict-conf"></span>
+            </div>
+
+            <p id="low-conf" class="low-conf" hidden>
+              Low confidence — the top two classes are close. Treat this result as inconclusive.
+            </p>
+
+            <div id="subtype-row" class="subtype-row" hidden>
+              <span class="meta-label">Predicted type</span>
+              <span id="subtype" class="chip"></span>
+            </div>
+
+            <div class="probs">
+              <p class="probs-title">Class probabilities</p>
+              <ul id="prob-list" class="prob-list"></ul>
+            </div>
+
+            <img id="result-thumb" class="result-thumb" alt="Analyzed MRI" hidden>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        <strong>Not a medical device.</strong> {{ disclaimer }}
+        Do not use this output to make health decisions.
+      </p>
+    </section>
+
+    <section class="facts">
+      <article>
+        <h2>What the model is</h2>
+        <p>A weighted soft-voting ensemble of three classical classifiers
+           (RBF-SVM, Random Forest, XGBoost) trained on {{ model.features }}
+           of 78 selected features. No deep learning is involved.</p>
+      </article>
+      <article>
+        <h2>How it scored</h2>
+        <p>{{ '%.2f'|format(model.test_accuracy * 100) }}% accuracy and
+           {{ '%.3f'|format(model.test_macro_f1) }} macro-F1 on the official
+           1,311-image test split; 94.87% on the deduplicated subset.</p>
+      </article>
+      <article>
+        <h2>Known weakness</h2>
+        <p>Glioma and meningioma overlap visually; 39 of the 62 test errors are
+           glioma predicted as meningioma.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Research and educational prototype · classical image processing + machine learning.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -172,6 +172,29 @@ Confidence            : 97.56%
 - With `--all-probs`: per-class probabilities.
 - The output is the **model prediction**, not a medical diagnosis.
 
+## Web Demo
+
+A small Flask front-end in `webapp/` exposes the same inference path over HTTP: upload an image in the browser, get the tumor / no-tumor verdict, tumor type and all four class probabilities. It reuses `scripts/predict.py` and the stored artifact — nothing is retrained and no preprocessing differs from training.
+
+```bash
+.venv/Scripts/python -m pip install -r requirements-web.txt
+.venv/Scripts/python -m flask --app webapp.app run --port 5000
+# open http://127.0.0.1:5000
+```
+
+Endpoints: `GET /` (UI), `POST /api/predict` (multipart field `image`, max 10 MB, JPG/PNG/BMP/TIFF), `GET /healthz`.
+
+### Deploy on Render (free tier)
+
+`render.yaml` is a ready blueprint for a single free Python web service running gunicorn with one worker (`--preload`, 4 threads) so the 42 MB model stays in the 512 MB instance.
+
+1. Push this repository to GitHub (the model bundle is committed; the dataset is not needed at runtime).
+2. On Render: **New → Blueprint**, select the repo, apply. Render runs `pip install -r requirements-web.txt` and starts
+   `gunicorn --preload --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT webapp.app:app`.
+3. Wait for the health check on `/healthz` to pass, then open the service URL.
+
+Free instances sleep after inactivity, so the first request after a pause takes a few seconds to wake up; the first prediction after a cold start also loads the model (a few more seconds).
+
 ## Dataset
 
 | | |
@@ -246,6 +269,8 @@ brain-mri-tumor-detection-ml/
 ├── LEAKAGE_AUDIT.md             # data-leakage audit
 ├── ATTRIBUTION.md               # provenance / attribution notes
 ├── requirements.txt             # dependencies
+├── requirements-web.txt         # slim runtime deps for the web demo
+├── render.yaml                  # Render blueprint (free web service)
 ├── .gitignore  .gitattributes   # repository configuration
 ├── FINAL_BRAIN_MRI_ML_PROJECT.ipynb      # master notebook (executed)
 ├── src/                         # reusable modules
@@ -257,6 +282,7 @@ brain-mri-tumor-detection-ml/
 │   ├── models.py                # baselines, tuned models, ensembles
 │   ├── evaluation.py            # metrics, confusion matrix, ROC plots
 │   └── utils.py
+├── webapp/                      # Flask demo: app.py, templates/, static/
 ├── scripts/                     # pipeline stages: audit → preprocessing → features → pipeline → dedup → figures → predict
 ├── models/                      # final_model.joblib, selected_features.json
 ├── results/                     # metrics, figures, confusion matrices, feature importance, predictions, features.csv

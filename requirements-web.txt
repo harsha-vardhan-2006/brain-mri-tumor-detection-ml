@@ -1,0 +1,15 @@
+# Runtime dependencies for the web demo (webapp/).
+# All of these are already used by the ML pipeline; matplotlib/seaborn/notebook
+# tooling from requirements.txt is deliberately left out to keep the image lean.
+
+Flask>=3.0
+gunicorn>=22.0
+
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+scikit-image>=0.24
+opencv-python-headless>=4.10
+xgboost>=2.1
+joblib>=1.4

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: brain-mri-tumor-detection
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install --upgrade pip && pip install -r requirements-web.txt
+    # One worker keeps the 42 MB model in a single process (fits the 512 MB free tier).
+    startCommand: gunicorn --preload --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT webapp.app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.4"
+      - key: PYTHONUNBUFFERED
+        value: "1"
