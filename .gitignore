@@ -47,6 +47,9 @@ data/
 # --- Large local archives (dataset zip, submission zip, third-party zips) ---
 *.zip
 
+# --- Firebase Hosting deploy cache ---
+.firebase/
+
 # --- Third-party code folders reviewed during development (not redistributed) ---
 reference_repo/
 

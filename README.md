@@ -188,6 +188,10 @@ Endpoints: `GET /` (UI), `POST /api/predict` (multipart field `image`, max 10 MB
 
 Live demo: **https://brain-mri-tumor-detection-cbk0.onrender.com**
 
+Project overview page (Firebase Hosting): **https://brain-mri-tumor-ml.web.app** — source in `firebase-site/`, deployed with `firebase deploy --only hosting --project brain-mri-tumor-ml`.
+
+Client-facing delivery notes, all share links and a ready-to-send summary are in `CLIENT_HANDOVER.md`.
+
 `render.yaml` is a ready blueprint for a single free Python web service running gunicorn with one worker (`--preload`, 4 threads) so the 42 MB model stays in the 512 MB instance.
 
 1. Push this repository to GitHub (the model bundle is committed; the dataset is not needed at runtime).

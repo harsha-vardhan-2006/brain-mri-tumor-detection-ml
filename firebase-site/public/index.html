@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brain MRI Tumor Detection — Image Processing + Classical ML + Web App</title>
+<meta name="description" content="End-to-end biomedical image-processing and classical machine-learning project for brain MRI tumor detection, with a live web demo deployed on Render." />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 8a8 8 0 100 16 8 8 0 000-16zm0 3a5 5 0 013.9 8.1M16 16v5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 6a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 014.7 9.7M16 16v6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    </span>
+    <span>Brain MRI Tumor Detection</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#results">Results</a>
+    <a href="#delivery">Delivery</a>
+    <a class="btn btn-sm" href="https://brain-mri-tumor-detection-cbk0.onrender.com" target="_blank" rel="noopener">Live demo</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Biomedical image processing · Classical machine learning · Web deployment</p>
+      <h1>Brain MRI tumor detection, end&nbsp;to&nbsp;end.</h1>
+      <p class="lede">
+        A complete system that takes a brain MRI image, applies classical image processing,
+        extracts 78 handcrafted radiomic-style features, and classifies the scan with an
+        ensemble of SVM, Random Forest and XGBoost — served through a browser-upload web
+        application running on Render.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://brain-mri-tumor-detection-cbk0.onrender.com" target="_blank" rel="noopener">Open the live demo</a>
+        <a class="btn" href="https://github.com/harsha-vardhan-2006/brain-mri-tumor-detection-ml" target="_blank" rel="noopener">View source on GitHub</a>
+      </div>
+      <p class="note">Free instance — the first request after inactivity wakes the server in a few seconds.</p>
+    </div>
+
+    <div class="wrap">
+      <dl class="stat-grid">
+        <div class="stat">
+          <dt>Official test accuracy</dt>
+          <dd>95.27<span>%</span></dd>
+          <p>n = 1,311 held-out images</p>
+        </div>
+        <div class="stat">
+          <dt>Deduplicated accuracy</dt>
+          <dd>94.87<span>%</span></dd>
+          <p>103 duplicate images removed</p>
+        </div>
+        <div class="stat">
+          <dt>Macro F1 score</dt>
+          <dd>0.949<span></span></dd>
+          <p>ROC-AUC 0.9966</p>
+        </div>
+        <div class="stat">
+          <dt>Handcrafted features</dt>
+          <dd>78<span></span></dd>
+          <p>55 selected, leak-free</p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <h2>What the system does</h2>
+      <p class="section-lede">
+        Upload a brain MRI slice in the browser. The service preprocesses it exactly as the
+        training data was preprocessed, extracts the same 55 selected features, and returns a
+        primary tumor / no-tumor verdict with confidence plus the full four-class probability
+        breakdown. Nothing is retrained at request time.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Image processing</h3>
+          <p>Grayscale conversion, 192×192 resampling, Otsu-based background suppression with largest-component selection, robust 1st–99th percentile intensity normalization, and brain-region localization.</p>
+        </article>
+        <article class="card">
+          <h3>Feature engineering</h3>
+          <p>78 features across intensity statistics, GLCM texture, LBP micro-patterns, HOG descriptors, ROI shape and gradient/edge statistics — 55 kept by a leak-free correlation filter fitted on training data only.</p>
+        </article>
+        <article class="card">
+          <h3>Classical ML</h3>
+          <p>Weighted soft-voting ensemble of RBF-SVM, Random Forest and XGBoost, selected by validation macro-F1. No CNN or deep learning anywhere in the pipeline.</p>
+        </article>
+        <article class="card">
+          <h3>Web application</h3>
+          <p>Flask backend with drag-and-drop upload, per-class probabilities, a low-confidence warning and a health endpoint — deployed on Render's free tier.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="pipeline">
+    <div class="wrap">
+      <h2>Pipeline</h2>
+      <ol class="pipeline">
+        <li><span class="step">01</span><strong>MRI image</strong><p>JPG / PNG / BMP / TIFF, up to 10 MB</p></li>
+        <li><span class="step">02</span><strong>Preprocessing</strong><p>Grayscale, resize, background removal, normalization</p></li>
+        <li><span class="step">03</span><strong>Feature extraction</strong><p>78 handcrafted image features</p></li>
+        <li><span class="step">04</span><strong>Feature selection</strong><p>78 → 55, fitted on training data only</p></li>
+        <li><span class="step">05</span><strong>Ensemble classifier</strong><p>SVM + Random Forest + XGBoost</p></li>
+        <li><span class="step">06</span><strong>Prediction</strong><p>Tumor / no tumor + subtype &amp; probabilities</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="wrap">
+      <h2>Verified results</h2>
+      <p class="section-lede">
+        Evaluated once on the dataset's official image-level test split. Per-class performance
+        and the strict deduplicated re-score are reported separately, with no refitting.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>Per-class performance — official test split (n = 1,311)</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Support</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Glioma</th><td>0.9809</td><td>0.8567</td><td>0.9146</td><td>300</td></tr>
+            <tr><th scope="row">Meningioma</th><td>0.8758</td><td>0.9444</td><td>0.9088</td><td>306</td></tr>
+            <tr><th scope="row">No tumor</th><td>0.9830</td><td>1.0000</td><td>0.9914</td><td>405</td></tr>
+            <tr><th scope="row">Pituitary</th><td>0.9707</td><td>0.9933</td><td>0.9819</td><td>300</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <h3>Reported honestly</h3>
+        <p>62 of 1,311 test images are misclassified; 39 of those are glioma predicted as meningioma — an overlapping appearance in single 2-D slices. The dominant error mode, the duplicate-image audit and the absence of patient IDs are documented in the delivery pack.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="delivery">
+    <div class="wrap">
+      <h2>Project delivery</h2>
+      <div class="link-grid">
+        <a class="link-card" href="https://brain-mri-tumor-detection-cbk0.onrender.com" target="_blank" rel="noopener">
+          <span class="tag tag-live">Live</span>
+          <h3>Web application</h3>
+          <p>Upload an MRI and get a prediction in the browser.</p>
+          <code>brain-mri-tumor-detection-cbk0.onrender.com</code>
+        </a>
+        <a class="link-card" href="https://github.com/harsha-vardhan-2006/brain-mri-tumor-detection-ml" target="_blank" rel="noopener">
+          <span class="tag">Repository</span>
+          <h3>Source code &amp; artifacts</h3>
+          <p>Full pipeline, trained model bundle, results and notebooks.</p>
+          <code>github.com/harsha-vardhan-2006/brain-mri-tumor-detection-ml</code>
+        </a>
+        <a class="link-card" href="https://dashboard.render.com/web/srv-dc7pkip5efls739be3d0" target="_blank" rel="noopener">
+          <span class="tag">Ops</span>
+          <h3>Render service</h3>
+          <p>Deployment logs, health checks and redeploys.</p>
+          <code>dashboard.render.com</code>
+        </a>
+        <a class="link-card" href="https://console.firebase.google.com/project/brain-mri-tumor-ml/overview" target="_blank" rel="noopener">
+          <span class="tag">Ops</span>
+          <h3>Firebase project</h3>
+          <p>Hosting for this project page.</p>
+          <code>console.firebase.google.com</code>
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Deliverables in the handover pack</caption>
+          <thead><tr><th scope="col">Document</th><th scope="col">What it covers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">README.md</th><td>Full technical documentation, dataset, reproducibility steps</td></tr>
+            <tr><th scope="row">FINAL_REPORT.md</th><td>Complete project report and methodology</td></tr>
+            <tr><th scope="row">FINAL_RESULTS.md</th><td>Verified headline metrics and per-class results</td></tr>
+            <tr><th scope="row">AUDIT_REPORT.md</th><td>Dataset audit: counts, formats, duplicates</td></tr>
+            <tr><th scope="row">LEAKAGE_AUDIT.md</th><td>Data-leakage audit across splits and feature selection</td></tr>
+            <tr><th scope="row">ATTRIBUTION.md</th><td>Provenance and third-party notices</td></tr>
+            <tr><th scope="row">FINAL_BRAIN_MRI_ML_PROJECT.ipynb</th><td>Executed master notebook reproducing the analysis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section disclaimer">
+    <div class="wrap">
+      <h2>Important disclaimer</h2>
+      <p>
+        This is a research and educational prototype. It is not a clinical diagnostic device,
+        it has not been clinically validated, and it does not replace a radiologist. Every
+        output is a statistical model prediction, not a medical diagnosis.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>Brain MRI Tumor Detection — image processing + classical machine learning.</p>
+    <p class="muted">Deployed on Render · Project page on Firebase Hosting</p>
+  </div>
+</footer>
+
+</body>
+</html>
