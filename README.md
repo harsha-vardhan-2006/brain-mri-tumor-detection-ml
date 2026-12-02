@@ -186,12 +186,27 @@ Endpoints: `GET /` (UI), `POST /api/predict` (multipart field `image`, max 10 MB
 
 ### Deploy on Render (free tier)
 
+Live demo: **https://brain-mri-tumor-detection-cbk0.onrender.com**
+
 `render.yaml` is a ready blueprint for a single free Python web service running gunicorn with one worker (`--preload`, 4 threads) so the 42 MB model stays in the 512 MB instance.
 
 1. Push this repository to GitHub (the model bundle is committed; the dataset is not needed at runtime).
 2. On Render: **New → Blueprint**, select the repo, apply. Render runs `pip install -r requirements-web.txt` and starts
    `gunicorn --preload --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT webapp.app:app`.
 3. Wait for the health check on `/healthz` to pass, then open the service URL.
+
+Without the dashboard, the same service can be created with the Render CLI:
+
+```bash
+render services create --name brain-mri-tumor-detection --type web_service \
+  --repo https://github.com/harsha-vardhan-2006/brain-mri-tumor-detection-ml \
+  --branch main --runtime python --plan free --region oregon \
+  --build-command 'pip install --upgrade pip && pip install -r requirements-web.txt' \
+  --start-command 'gunicorn --preload --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT webapp.app:app' \
+  --health-check-path /healthz --env-var PYTHON_VERSION=3.13.4 --auto-deploy --confirm
+```
+
+On Git Bash for Windows, prefix CLI calls that take a path with `MSYS_NO_PATHCONV=1`, otherwise `/healthz` is rewritten to a Windows path and the health check fails.
 
 Free instances sleep after inactivity, so the first request after a pause takes a few seconds to wake up; the first prediction after a cold start also loads the model (a few more seconds).
 
